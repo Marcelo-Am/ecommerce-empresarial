@@ -1,11 +1,15 @@
 package com.ecommerce;
 import com.ecommerce.pricing.PriceCalculator;
+import com.ecommerce.format.AmountFormat;
 
 public class Main {
     public static void main(String[] args) {
         System.out.println("E-Commerce inicializado");
 
-        System.out.println("Subtotal 1: S/" + (PriceCalculator.calculoSubtotal(10, 3)/100.00));
-        System.out.println("Subtotal 2: S/" + (PriceCalculator.calculoSubtotal(0, 3)/100.00));
+        int subtotal1 = PriceCalculator.calculoSubtotal(2499,4);
+        int subtotal2 = PriceCalculator.calculoSubtotal(0,6);
+
+        System.out.println("Subtotal 1: " + AmountFormat.formatearSoles(subtotal1));
+        System.out.println("Subtotal 2: " + AmountFormat.formatearSoles(subtotal2));
     }
 }
